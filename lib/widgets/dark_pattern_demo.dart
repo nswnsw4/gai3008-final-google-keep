@@ -1,7 +1,7 @@
 // 다크패턴 예시 자리 — 학습용 1개만. 기본은 꺼짐(☰ → 다크패턴 예시 보기).
 // 유형: "미리 체크된 선택" — 사용자가 고르지 않았는데 동의한 상태로 시작한다.
 // 체크 값은 어디에도 저장 · 전송하지 않는다(실제 수집 없음). 내 앱의 다크패턴으로 바꾼다.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DarkPatternDemo extends StatefulWidget {
   const DarkPatternDemo({super.key});

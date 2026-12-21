@@ -1,5 +1,5 @@
 // 화면 1 — 목록: json-server GET → FutureBuilder로 로딩 · 오류 · 빈 · 데이터 4상태
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../config.dart';

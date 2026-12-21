@@ -1,5 +1,5 @@
 // 화면 3 — 추가/수정 폼: Form + 입력 검증 → json-server POST(새로) / PATCH(수정) → 목록 갱신
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/place.dart';

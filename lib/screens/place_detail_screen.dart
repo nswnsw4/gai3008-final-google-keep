@@ -1,5 +1,5 @@
 // 화면 2 — 상세: 목록과 같은 PlaceViewModel을 본다(즐겨찾기 공유) + Hero 전환
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/place.dart';

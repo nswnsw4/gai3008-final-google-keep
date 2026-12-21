@@ -1,5 +1,5 @@
 // 서랍 메뉴 — 화면 5개 지도 + 데모 스위치(데모 상태 · 다크패턴 예시 · 움직임 줄이기)
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../main.dart';

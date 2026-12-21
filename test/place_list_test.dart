@@ -1,7 +1,7 @@
 // 목록 화면 4상태 테스트 — 가짜 Repository를 넣어 서버 없이 돈다.
 import 'package:final_starter/main.dart';
 import 'package:final_starter/viewmodels/place_view_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';

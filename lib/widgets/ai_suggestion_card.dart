@@ -1,6 +1,6 @@
 // AI 기능 자리 (mock) — 실시간 AI 연동 없이, 미리 준비한 답을 로딩 뒤 보여 준다.
 // 가이드 3장: "미리 준비한 답을 5초 로딩 뒤 보여 주는 방식 허용". AI 생성물임을 화면에 표시한다.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../config.dart';
 import '../models/place.dart';

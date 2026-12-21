@@ -5,7 +5,7 @@
 //   2 상세   PlaceDetailScreen  — Provider 공유 즐겨찾기 + Hero 전환 (동작)
 //   3 폼     PlaceFormScreen    — Form 검증 + POST/PATCH            (동작)
 //   4·5      TodoScreen         — 내 앱의 화면으로 바꿀 자리         (TODO)
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'config.dart';

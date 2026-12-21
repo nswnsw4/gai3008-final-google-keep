@@ -1,5 +1,5 @@
 // 4상태 중 로딩 · 오류 · 빈 화면 조각 (중간고사 예제와 같은 이름)
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 로딩 상태 (닐슨 #1 시스템 상태의 가시성)
 class LoadingView extends StatelessWidget {

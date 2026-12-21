@@ -1,5 +1,5 @@
 // 움직임 도우미 — 기기의 '동작 줄이기(Reduce Motion)'를 존중한다.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodels/settings_view_model.dart';
