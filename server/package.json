@@ -1,8 +1,8 @@
 {
-  "name": "gai3008-final-starter-server",
+  "name": "gai3008-final-google-keep-server",
   "version": "1.0.0",
   "private": true,
-  "description": "GAI3008 기말 시작 템플릿 — json-server 0.17.4 (GET · POST · PATCH)",
+  "description": "Google Keep v2 - json-server 0.17.4 (GET, POST, PATCH, DELETE)",
   "scripts": {
     "mock": "json-server --watch db.json --port 3000 --host 0.0.0.0",
     "mock:slow": "json-server --watch db.json --port 3000 --host 0.0.0.0 --delay 2000",
