@@ -1,77 +1,104 @@
-// 앱 시작점 — Provider로 상태를 앱 맨 위에 한 번 올려 두고, 화면들이 같이 쓴다.
+// Google Keep v2 — 애플리케이션 시작점
 //
-// 화면 5개 (요구: 5개 이어짐, 3개 이상 실제 동작)
-//   1 목록   PlaceListScreen    — GET + FutureBuilder 4상태          (동작)
-//   2 상세   PlaceDetailScreen  — Provider 공유 즐겨찾기 + Hero 전환 (동작)
-//   3 폼     PlaceFormScreen    — Form 검증 + POST/PATCH            (동작)
-//   4·5      TodoScreen         — 내 앱의 화면으로 바꿀 자리         (TODO)
+// 화면 구성
+// 1. NoteListScreen          — 메모 목록 및 FutureBuilder 4상태
+// 2. NoteDetailScreen        — 메모 상세 및 중요 메모 상태 공유
+// 3. NoteFormScreen          — 메모 작성 및 수정, 입력 검증
+// 4. NoteSearchScreen        — 검색, 필터 및 정렬
+// 5. NoteContentSearchScreen — 메모 내부 검색 및 강조 표시
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'config.dart';
-import 'data/memory_place_repository.dart';
-import 'data/place_repository.dart';
-import 'screens/place_list_screen.dart';
-import 'screens/todo_screen.dart';
-import 'viewmodels/place_view_model.dart';
+import 'data/memory_note_repository.dart';
+import 'data/note_repository.dart';
+import 'screens/note_list_screen.dart';
+import 'viewmodels/note_view_model.dart';
 import 'viewmodels/settings_view_model.dart';
 
 void main() {
-  // 기본은 json-server. 데모 사이트(--dart-define=DEMO=true)만 메모리 목록을 쓴다.
-  // 화면 코드는 어느 쪽인지 모른다 — Repository를 바꿔 끼우기만 하면 된다.
-  final PlaceRepository repository = demoMode
-      ? MemoryPlaceRepository()
-      : HttpPlaceRepository();
+  // 일반 실행에서는 json-server를 사용한다.
+  // 데모 모드에서는 서버 없이 메모리 데이터를 사용한다.
+  final NoteRepository repository = demoMode
+      ? MemoryNoteRepository()
+      : HttpNoteRepository();
+
   runApp(AppRoot(repository: repository));
 }
 
-/// Provider를 앱 위에 올린다. 테스트에서는 repository에 가짜를 넣는다.
+/// Provider를 앱 최상단에 배치하여 모든 화면에서 상태를 공유한다.
 class AppRoot extends StatelessWidget {
   const AppRoot({super.key, required this.repository, this.demoState});
 
-  final PlaceRepository repository;
+  final NoteRepository repository;
   final DemoState? demoState;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        // 메모 목록, 검색, 필터, 정렬 및 중요 메모 상태 관리
         ChangeNotifierProvider(
-          create: (_) => PlaceViewModel(repository, demoState: demoState),
+          create: (_) => NoteViewModel(repository, demoState: demoState),
         ),
+
+        // 다크패턴 예시 및 접근성 설정 관리
         ChangeNotifierProvider(create: (_) => SettingsViewModel()),
       ],
-      child: const FinalStarterApp(),
+      child: const GoogleKeepApp(),
     );
   }
 }
 
-class AppRoutes {
-  static const home = '/';
-  static const screen4 = '/screen4';
-  static const screen5 = '/screen5';
-}
-
-class FinalStarterApp extends StatelessWidget {
-  const FinalStarterApp({super.key});
+/// Google Keep v2의 전체 디자인 및 시작 화면 설정
+class GoogleKeepApp extends StatelessWidget {
+  const GoogleKeepApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    const yellow = Color(0xFFFFD54F);
+    const paper = Color(0xFFFFFEF7);
+
     return MaterialApp(
-      title: '같이가자 (기말 시작 템플릿)',
+      title: 'Google Keep v2',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      initialRoute: AppRoutes.home,
-      // 상세·폼은 데이터(Place)를 넘기고 Hero를 쓰므로 Navigator.push(motionRoute)로 연다.
-      routes: {
-        AppRoutes.home: (_) => const PlaceListScreen(),
-        AppRoutes.screen4: (_) => const TodoScreen(
-          number: 4,
-          hint: '예: 결과 · 통계 · 지도 화면 (중간고사 화면 흐름에서 가져오기)',
+
+      theme: ThemeData(
+        useMaterial3: true,
+
+        // 기존 중간고사 앱의 노란색 디자인을 유지한다.
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: yellow,
+          brightness: Brightness.light,
         ),
-        AppRoutes.screen5: (_) =>
-            const TodoScreen(number: 5, hint: '예: 설정 · 내 정보 · 온보딩 화면'),
-      },
+
+        scaffoldBackgroundColor: paper,
+
+        appBarTheme: const AppBarTheme(
+          backgroundColor: paper,
+          foregroundColor: Colors.black87,
+          elevation: 0,
+          surfaceTintColor: Colors.transparent,
+        ),
+
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: yellow,
+          foregroundColor: Colors.black87,
+        ),
+
+        inputDecorationTheme: InputDecorationTheme(
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+
+        snackBarTheme: const SnackBarThemeData(
+          behavior: SnackBarBehavior.floating,
+        ),
+      ),
+
+      // 앱 실행 시 메모 목록 화면을 표시한다.
+      // 다른 화면은 Navigator.push와 motionRoute를 통해 이동한다.
+      home: const NoteListScreen(),
     );
   }
 }

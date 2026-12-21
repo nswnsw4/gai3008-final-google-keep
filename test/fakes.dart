@@ -1,45 +1,91 @@
-// 가짜 Repository — 서버 없이 테스트하기 위해 메모리 목록으로 흉내 낸다.
-import 'package:final_starter/data/place_repository.dart';
-import 'package:final_starter/models/place.dart';
+// 자동화 테스트용 가짜 Repository
+// 실제 서버 없이 메모의 생성, 조회, 수정, 삭제를 검증한다.
 
-class FakePlaceRepository implements PlaceRepository {
-  FakePlaceRepository({List<Place>? seed, this.fail = false})
-    : places = [...?seed];
+import 'package:final_starter/data/note_repository.dart';
+import 'package:final_starter/models/note.dart';
 
-  final List<Place> places;
-  final bool fail; // true면 GET이 실패한다 (오류 상태 테스트)
-  final List<Place> created = [];
+class FakeNoteRepository implements NoteRepository {
+  FakeNoteRepository({List<Note>? seed, this.fail = false})
+    : notes = List.of(seed ?? []);
+
+  final List<Note> notes;
+  bool fail;
+
   int _nextId = 100;
 
   @override
-  Future<List<Place>> fetchAll() async {
-    if (fail) throw Exception('가짜 서버 오류');
-    return List.of(places);
+  Future<List<Note>> fetchAll() async {
+    if (fail) {
+      throw Exception('테스트 서버 오류');
+    }
+
+    return List.of(notes);
   }
 
   @override
-  Future<Place> create(Place draft) async {
-    final saved = Place(
+  Future<Note> create(Note draft) async {
+    if (fail) {
+      throw Exception('저장 실패');
+    }
+
+    while (notes.any((note) => note.id == '$_nextId')) {
+      _nextId++;
+    }
+
+    final saved = Note(
       id: '${_nextId++}',
       title: draft.title,
+      content: draft.content,
       category: draft.category,
-      memo: draft.memo,
-      rating: draft.rating,
+      isFavorite: draft.isFavorite,
+      createdAt: draft.createdAt,
+      updatedAt: draft.updatedAt,
     );
-    places.add(saved);
-    created.add(saved);
+
+    notes.add(saved);
+
     return saved;
   }
 
   @override
-  Future<Place> update(Place place) async {
-    final i = places.indexWhere((p) => p.id == place.id);
-    places[i] = place;
-    return place;
+  Future<Note> update(Note note) async {
+    if (fail) {
+      throw Exception('수정 실패');
+    }
+
+    final index = notes.indexWhere((item) => item.id == note.id);
+
+    if (index < 0) {
+      throw Exception('메모를 찾을 수 없습니다.');
+    }
+
+    notes[index] = note;
+
+    return note;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    if (fail) {
+      throw Exception('삭제 실패');
+    }
+
+    final index = notes.indexWhere((note) => note.id == id);
+
+    if (index < 0) {
+      throw Exception('메모를 찾을 수 없습니다.');
+    }
+
+    notes.removeAt(index);
   }
 }
 
-const samplePlaces = [
-  Place(id: '1', title: '중앙도서관 3층', category: '공부', rating: 5),
-  Place(id: '2', title: '정문 앞 카페', category: '카페', rating: 4),
-];
+/// 테스트에서 공통으로 사용하는 메모 데이터
+final sampleNote = Note(
+  id: '1',
+  title: '기말 프로젝트',
+  content: '프로젝트 개발 및 프로젝트 발표 준비',
+  category: '학습',
+  createdAt: DateTime(2026, 12, 15),
+  updatedAt: DateTime(2026, 12, 21),
+);
