@@ -395,7 +395,7 @@ class NoteCard extends StatelessWidget {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 17,
+                              fontSize: 15,
                               fontWeight: FontWeight.bold,
                               color: Colors.black87,
                             ),
@@ -436,7 +436,7 @@ class NoteCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     note.content,
-                    maxLines: 5,
+                    maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 14,

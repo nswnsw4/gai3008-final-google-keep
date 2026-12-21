@@ -199,7 +199,7 @@ class NoteDetailScreen extends StatelessWidget {
                     child: Text(
                       currentNote.title,
                       style: const TextStyle(
-                        fontSize: 28,
+                        fontSize: 24,
                         fontWeight: FontWeight.bold,
                         height: 1.4,
                         color: Colors.black87,

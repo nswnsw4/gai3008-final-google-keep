@@ -295,7 +295,7 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
                   key: const Key('field-content'),
                   controller: _content,
                   enabled: !_saving,
-                  minLines: 12,
+                  minLines: 8,
                   maxLines: null,
                   keyboardType: TextInputType.multiline,
                   textInputAction: TextInputAction.newline,
