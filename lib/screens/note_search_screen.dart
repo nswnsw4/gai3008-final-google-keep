@@ -60,7 +60,28 @@ class _NoteSearchScreenState extends State<NoteSearchScreen> {
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         actions: [
-          TextButton(onPressed: _resetFilters, child: const Text('초기화')),
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: FilledButton.icon(
+              key: const Key('btn-reset-filters'),
+              onPressed: _resetFilters,
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFFFECB3),
+                foregroundColor: const Color(0xFF493600),
+                minimumSize: const Size(100, 48),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                textStyle: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              icon: const Icon(Icons.restart_alt, size: 22),
+              label: const Text('초기화'),
+            ),
+          ),
         ],
       ),
 

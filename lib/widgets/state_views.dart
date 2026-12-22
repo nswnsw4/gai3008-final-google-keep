@@ -32,35 +32,47 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.wifi_off, size: 48),
-            const SizedBox(height: 12),
-            const Text('정보를 불러오지 못했습니다.'),
-            if (message.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(
-                message,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.error_outline,
+                size: 48,
+                color: Color(0xFF9B1C1C),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                '정보를 불러오지 못했습니다.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF9B1C1C),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                message.trim().isEmpty ? '연결 상태를 확인한 뒤 다시 시도해 주세요.' : message,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16,
+                  height: 1.5,
+                  color: Color(0xFF333333),
+                ),
+              ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(minimumSize: const Size(140, 48)),
+                onPressed: onRetry,
+                icon: const Icon(Icons.refresh),
+                label: const Text('다시 시도', style: TextStyle(fontSize: 16)),
               ),
             ],
-            const SizedBox(height: 8),
-            Text(
-              'json-server가 켜져 있는지 확인하세요: cd server && npm run mock',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
-              label: const Text('다시 시도'),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -69,7 +81,7 @@ class ErrorView extends StatelessWidget {
 
 /// 빈 상태: 비었다는 사실 + 다음 행동 안내
 class EmptyView extends StatelessWidget {
-  const EmptyView({super.key, this.message = '아직 저장한 장소가 없습니다.'});
+  const EmptyView({super.key, this.message = '저장된 메모가 없습니다.'});
 
   final String message;
 
@@ -85,7 +97,7 @@ class EmptyView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 4),
-            const Text('오른쪽 아래 + 버튼으로 첫 장소를 추가해 보세요.'),
+            const Text('아래 버튼을 눌러 메모를 작성하세요.'),
           ],
         ),
       ),

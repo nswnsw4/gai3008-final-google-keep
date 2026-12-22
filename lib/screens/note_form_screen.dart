@@ -41,6 +41,13 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
   static const yellow = Color(0xFFFFD54F);
   static const paper = Color(0xFFFFFEF7);
 
+  static const _errorStyle = TextStyle(
+    color: Color(0xFF9B1C1C),
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    height: 1.45,
+  );
+
   @override
   void dispose() {
     _title.dispose();
@@ -154,7 +161,14 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('메모를 저장하지 못했습니다. 서버 연결을 확인해 주세요.')),
+        const SnackBar(
+          backgroundColor: Color(0xFF861B1B),
+          duration: Duration(seconds: 6),
+          content: Text(
+            '메모를 저장하지 못했습니다. 서버 연결을 확인해 주세요.',
+            style: TextStyle(color: Colors.white, fontSize: 16, height: 1.45),
+          ),
+        ),
       );
     }
   }
@@ -226,9 +240,11 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                   decoration: const InputDecoration(
+                    errorStyle: _errorStyle,
+                    errorMaxLines: 4,
                     hintText: '제목',
                     hintStyle: TextStyle(
-                      color: Colors.grey,
+                      color: Color(0xFF616161),
                       fontSize: 26,
                       fontWeight: FontWeight.normal,
                     ),
@@ -248,6 +264,8 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
                   key: const Key('field-category'),
                   initialValue: _category,
                   decoration: InputDecoration(
+                    errorStyle: _errorStyle,
+                    errorMaxLines: 4,
                     labelText: '카테고리',
                     prefixIcon: const Icon(Icons.label_outline),
                     filled: true,
@@ -301,8 +319,10 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
                   textInputAction: TextInputAction.newline,
                   style: const TextStyle(fontSize: 17, height: 1.7),
                   decoration: const InputDecoration(
+                    errorStyle: _errorStyle,
+                    errorMaxLines: 4,
                     hintText: '메모 작성…',
-                    hintStyle: TextStyle(color: Colors.grey),
+                    hintStyle: TextStyle(color: Color(0xFF616161)),
                     border: InputBorder.none,
                     alignLabelWithHint: true,
                   ),
@@ -318,9 +338,9 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
                       return Text(
                         '${value.text.length} / 10,000자',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           color: value.text.length > 10000
-                              ? Colors.red
+                              ? _errorStyle.color
                               : Colors.grey.shade700,
                         ),
                       );
